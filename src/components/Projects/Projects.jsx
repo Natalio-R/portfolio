@@ -1,6 +1,5 @@
-import React from "react";
 import { Project } from "../../hooks/index";
-import { Globe, Activity, Layers} from "react-feather";
+import { Globe, Activity, Wifi} from "react-feather";
 
 const Projects = () => {
   return (
@@ -12,7 +11,7 @@ const Projects = () => {
         <div className="grid__list row">
             <Project name="Fractal Agency" icon={Globe} link="https://fractalagency.es" />
             <Project name="Habituo App" icon={Activity} link="https://habituo.vercel.app/" />
-            <Project name="PokeMosta" icon={Layers} link="https://pokemosta.netlify.app/" />
+            <Project name="Syntel Telecom" icon={Wifi} link="https://syntel.es/" />
         </div>
       </div>
     </section>

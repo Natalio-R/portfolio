@@ -13,7 +13,8 @@ const Works = () => {
             <Work dateStart="Marzo 2023" dateEnd="Mayo 2023" place="Paola, Malta" name="Desarrollo web y redes sociales" company="SALTWAVE SL" link="https://saltwave.eu" />
             <Work dateStart="Junio 2023" dateEnd="Julio 2023" place="Madrid, Madrid" name="Diseño de páginas web" company="Impacto SEOmarketing" link="https://impactoseo.com/" />
             <Work dateStart="Julio 2023" dateEnd="Actualidad" place="San Juan, Alicante" name="Desarrollador front-end" company="NTT Data" link="https://nttdata.com" />
-            <Work dateStart="Junio 2023" dateEnd="Actualidad" place="Alicante, Alicante" name="Co-Founder" company="Fractal Agency" link="https://fractalagency.es" />
+            <Work dateStart="Junio 2023" dateEnd="Actualidad" place="Alicante" name="Co-Founder" company="Fractal Agency" link="https://fractalagency.es" />
+            <Work dateStart="Abril 2025" dateEnd="Actualidad" place="Alicante" name="Desarrollo web y redes sociales" company="Syntel Telecom" link="https://syntel.es" />
         </div>
       </div>
     </section>

@@ -3,7 +3,7 @@ import { ArrowUpRight, MapPin, Briefcase } from "react-feather";
 
 const Work = (props) => {
   return (
-    <a href={props.link} className="work__container">
+    <a href={props.link} target="_blank" className="work__container" rel="noreferrer">
       <div className="work__date-link">
         <div className="work__date-range">
           <span className="date-start">{props.dateStart}</span>
