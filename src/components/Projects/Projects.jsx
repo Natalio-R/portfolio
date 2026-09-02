@@ -1,5 +1,5 @@
 import { Project } from "../../hooks/index";
-import { Globe, Activity, Wifi} from "react-feather";
+import { Globe, Cloud, Wifi} from "react-feather";
 
 const Projects = () => {
   return (
@@ -10,8 +10,8 @@ const Projects = () => {
         </div>
         <div className="grid__list row">
             <Project name="Fractal Agency" icon={Globe} link="https://fractalagency.es" />
-            <Project name="Habituo App" icon={Activity} link="https://habituo.vercel.app/" />
-            <Project name="Syntel Telecom" icon={Wifi} link="https://syntel.es/" />
+            <Project name="Humarea" icon={Cloud} link="https://humarea.app/" />
+            <Project name="Syntel Network" icon={Wifi} link="https://syntel.es/" />
         </div>
       </div>
     </section>
