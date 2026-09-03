@@ -3,47 +3,61 @@ section.section__container {
   max-width: 750px;
   margin-bottom: 2.5rem;
 
-  .grid__list {
+  .grid__list.timeline {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    display: flex;
+    flex-direction: column;
 
-    .work__container {
+    .timeline__item {
       position: relative;
-      padding: 0.75rem 1rem;
-      background-color: $background;
-      border: 1px solid $border;
-      border-radius: calc(0.5rem + 4px);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: flex-start;
-      gap: 0.5rem;
-      overflow: hidden;
-      transition-duration: 0.3s;
-      animation-duration: 0.3s;
+      display: grid;
+      grid-template-columns: 12px 1fr;
+      column-gap: 1rem;
+      padding-bottom: 1.75rem;
 
-      &:hover {
-        offset: 1px;
-        $ring-shadow: 0 0 0 5px $ring;
-        box-shadow: $ring-offset-shadow, $ring-shadow, 0 0 #0000, 0 0 #0000;
-
-        .work__external-link svg {
-          color: $primary;
-        }
+      &:last-child {
+        padding-bottom: 0;
       }
 
-      .work__date-link {
-        width: 100%;
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
+      &::before {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 7px;
+        bottom: -1px;
+        width: 1px;
+        background-color: $border;
+      }
 
-        .work__date-range {
+      &:last-child::before {
+        display: none;
+      }
+
+      .timeline__marker .timeline__dot {
+        position: relative;
+        z-index: 1;
+        display: block;
+        width: 11px;
+        height: 11px;
+        margin-top: 3px;
+        border-radius: 999px;
+        background-color: $background;
+        border: 2px solid $muted-foreground;
+      }
+
+      &:first-child .timeline__marker .timeline__dot {
+        background-color: $primary;
+        border-color: $primary;
+      }
+
+      .timeline__content {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+
+        .timeline__range {
           display: flex;
           align-items: center;
-          justify-content: flex-start;
           gap: 6px;
 
           .date-start,
@@ -63,72 +77,73 @@ section.section__container {
           }
         }
 
-        .work__external-link {
-          width: 1.25rem;
-          height: 1.25rem;
-          font-size: 0.75rem;
-          line-height: 1rem;
-          background-color: $muted;
-          color: $muted-foreground;
-          border: 1px solid $border;
-          border-radius: calc(0.5rem - 4px);
-          display: flex;
+        .timeline__title {
+          display: inline-flex;
           align-items: center;
-          justify-content: center;
-        }
-      }
-
-      .work__name {
-        font-family: "GeistSans";
-        font-weight: 700;
-        font-size: 16px;
-        line-height: 24px;
-        letter-spacing: -0.025rem;
-        margin-bottom: 0.25rem;
-        color: $primary;
-      }
-
-      .work__info {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 10px;
-
-        .work__company,
-        .work__place {
-          display: flex;
-          align-items: center;
-          justify-content: flex-start;
-          gap: 4px;
+          gap: 0.5rem;
+          font-family: "GeistSans";
+          font-weight: 700;
+          font-size: 15px;
+          line-height: 22px;
+          letter-spacing: -0.025rem;
+          color: $primary;
 
           svg {
+            flex-shrink: 0;
             color: $muted-foreground;
           }
 
-          .company__name,
-          .place__name {
+          &:hover svg {
+            color: $primary;
+          }
+
+          .timeline__name {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+          }
+
+          .work__tag {
+            padding: 2px 8px;
+            font-weight: 400;
+            font-size: 0.625rem;
+            line-height: 1rem;
+            letter-spacing: 0;
+            background-color: $muted;
+            color: $muted-foreground;
+            border: 1px solid $border;
+            border-radius: 999px;
+          }
+        }
+
+        .timeline__meta {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+
+          .timeline__company,
+          .timeline__place {
+            display: flex;
+            align-items: center;
+            gap: 4px;
             font-family: "GeistSans";
             font-weight: 400;
             font-size: 0.75rem;
             line-height: 1rem;
             color: $muted-foreground;
             opacity: 0.75;
+
+            svg {
+              color: $muted-foreground;
+            }
+          }
+
+          .separate {
+            width: 10px;
+            height: 1px;
+            background-color: $border;
           }
         }
-
-        .separate {
-          width: 10px;
-          height: 1px;
-          background-color: $border;
-        }
-      }
-
-      .bg-style {
-        position: absolute;
-        background-image: linear-gradient(to bottom left, $gradient-stops);
-        mix-blend-mode: overlay;
-        inset: 0;
       }
     }
   }
@@ -136,53 +151,66 @@ section.section__container {
 
 body.dark {
   section.section__container {
-    .grid__list {
-      .work__container {
-        background-color: $dark-background;
-        border: 1px solid $dark-border;
-        &:hover {
-          $ring-shadow: 0 0 0 5px $dark-ring;
-          box-shadow: $dark-ring-offset-shadow, $ring-shadow, 0 0 #0000, 0 0 #0000;
-          .work__external-link svg {
-            color: $dark-primary;
-          }
+    .grid__list.timeline {
+      .timeline__item {
+        &::before {
+          background-color: $dark-border;
         }
-        .work__date-link {
-          .work__date-range {
+
+        .timeline__marker .timeline__dot {
+          background-color: $dark-background;
+          border-color: $dark-muted-foreground;
+        }
+
+        &:first-child .timeline__marker .timeline__dot {
+          background-color: $dark-primary;
+          border-color: $dark-primary;
+        }
+
+        .timeline__content {
+          .timeline__range {
             .date-start,
             .date-end {
               color: $dark-muted-foreground;
             }
+
             .separate {
               background-color: $dark-border;
             }
           }
-          .work__external-link {
-            background-color: $dark-muted;
-            color: $dark-muted-foreground;
-            border: 1px solid $dark-border;
-          }
-        }
-        .work__name {
-          color: $dark-primary;
-        }
-        .work__info {
-          .work__company,
-          .work__place {
+
+          .timeline__title {
+            color: $dark-primary;
+
             svg {
               color: $dark-muted-foreground;
             }
-            .company__name,
-            .place__name {
+
+            &:hover svg {
+              color: $dark-primary;
+            }
+
+            .work__tag {
+              background-color: $dark-muted;
               color: $dark-muted-foreground;
+              border: 1px solid $dark-border;
             }
           }
-          .separate {
-            background-color: $dark-border;
+
+          .timeline__meta {
+            .timeline__company,
+            .timeline__place {
+              color: $dark-muted-foreground;
+
+              svg {
+                color: $dark-muted-foreground;
+              }
+            }
+
+            .separate {
+              background-color: $dark-border;
+            }
           }
-        }
-        .bg-style {
-          background-image: linear-gradient(to bottom left, $dark-gradient-stops);
         }
       }
     }

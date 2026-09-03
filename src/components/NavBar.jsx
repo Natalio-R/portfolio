@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Home, Instagram, GitHub, Linkedin, Sun, Moon } from "react-feather";
+import { scrollToTop } from "../utils/smoothScroll";
 
 const NavBar = () => {
   const [isDarkMode, setIsDarkMode] = useState(() => {
@@ -23,7 +24,14 @@ const NavBar = () => {
 
   return (
     <header className="navbar__header">
-      <a href="/" className="navbar__link home">
+      <a
+        href="#top"
+        className="navbar__link home"
+        onClick={(e) => {
+          e.preventDefault();
+          scrollToTop();
+        }}
+      >
         <Home size={18} color={isDarkMode ? "hsl(0 0% 98%)" : "hsl(0 0% 9)"} />
       </a>
       <span className="separate"></span>

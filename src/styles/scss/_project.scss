@@ -5,66 +5,120 @@ section.section__container {
 
   .grid__list.row {
     width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
 
     .project__container {
+      position: relative;
+      padding: 0.75rem 1rem;
+      background-color: $background;
+      border: 1px solid $border;
+      border-radius: calc(0.5rem + 4px);
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: flex-start;
       justify-content: flex-start;
       gap: 0.5rem;
-
-      .project__icon {
-        position: relative;
-        width: 2rem;
-        height: 2rem;
-        background-color: $background;
-        border: 1px solid $border;
-        border-radius: 0.5rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        transition-duration: 0.3s;
-        animation-duration: 0.3s;
-
-        svg {
-          color: $muted-foreground;
-        }
-
-        .bg-style {
-          position: absolute;
-          background-image: linear-gradient(to bottom left, $gradient-stops);
-          mix-blend-mode: overlay;
-          inset: 0;
-        }
-      }
+      overflow: hidden;
+      transition-duration: 0.3s;
+      animation-duration: 0.3s;
 
       &:hover {
-        .project__icon {
-          offset: 1px;
-          $ring-shadow: 0 0 0 5px $ring;
-          box-shadow: $ring-offset-shadow, $ring-shadow, 0 0 #0000, 0 0 #0000;
-
-          svg {
-            color: $primary;
-          }
-        }
+        offset: 1px;
+        $ring-shadow: 0 0 0 5px $ring;
+        box-shadow: $ring-offset-shadow, $ring-shadow, 0 0 #0000, 0 0 #0000;
 
         .project__name {
           color: $primary;
         }
       }
 
+      .project__date-link {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+
+        .project__role {
+          font-family: "GeistSans";
+          font-weight: 400;
+          font-size: 0.75rem;
+          line-height: 1rem;
+          color: $muted-foreground;
+          opacity: 0.75;
+        }
+
+        .project__links {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+
+          .project__link {
+            width: 1.25rem;
+            height: 1.25rem;
+            background-color: $muted;
+            color: $muted-foreground;
+            border: 1px solid $border;
+            border-radius: calc(0.5rem - 4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &:hover {
+              color: $primary;
+            }
+
+            &.project__link--private {
+              opacity: 0.55;
+            }
+          }
+        }
+      }
+
       .project__name {
         font-family: "GeistSans";
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: -0.025rem;
+        color: $primary;
+      }
+
+      .project__description {
+        font-family: "GeistSans";
         font-weight: 400;
-        font-size: 0.875rem;
-        line-height: 1.25rem;
+        font-size: 0.8125rem;
+        line-height: 1.2rem;
         color: $muted-foreground;
+      }
+
+      .project__stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 0.25rem;
+
+        li {
+          padding: 2px 8px;
+          font-family: "GeistSans";
+          font-weight: 400;
+          font-size: 0.625rem;
+          line-height: 1rem;
+          background-color: $muted;
+          color: $muted-foreground;
+          border: 1px solid $border;
+          border-radius: 999px;
+        }
+      }
+
+      .bg-style {
+        position: absolute;
+        background-image: linear-gradient(to bottom left, $gradient-stops);
+        mix-blend-mode: overlay;
+        inset: 0;
+        pointer-events: none;
       }
     }
   }
@@ -74,30 +128,50 @@ body.dark {
   section.section__container {
     .grid__list.row {
       .project__container {
-        .project__icon {
-          background-color: $dark-background;
-          border: 1px solid $dark-border;
-          svg {
-            color: $dark-muted-foreground;
-          }
-          .bg-style {
-            background-image: linear-gradient(to bottom left, $dark-gradient-stops);
-          }
-        }
+        background-color: $dark-background;
+        border: 1px solid $dark-border;
+
         &:hover {
-          .project__icon {
-            $ring-shadow: 0 0 0 5px $dark-ring;
-            box-shadow: $dark-ring-offset-shadow, $ring-shadow, 0 0 #0000, 0 0 #0000;
-            svg {
-              color: $dark-primary;
-            }
-          }
+          $ring-shadow: 0 0 0 5px $dark-ring;
+          box-shadow: $dark-ring-offset-shadow, $ring-shadow, 0 0 #0000, 0 0 #0000;
+
           .project__name {
             color: $dark-primary;
           }
         }
+
+        .project__date-link {
+          .project__role {
+            color: $dark-muted-foreground;
+          }
+
+          .project__links .project__link {
+            background-color: $dark-muted;
+            color: $dark-muted-foreground;
+            border: 1px solid $dark-border;
+
+            &:hover {
+              color: $dark-primary;
+            }
+          }
+        }
+
         .project__name {
+          color: $dark-primary;
+        }
+
+        .project__description {
           color: $dark-muted-foreground;
+        }
+
+        .project__stack li {
+          background-color: $dark-muted;
+          color: $dark-muted-foreground;
+          border: 1px solid $dark-border;
+        }
+
+        .bg-style {
+          background-image: linear-gradient(to bottom left, $dark-gradient-stops);
         }
       }
     }

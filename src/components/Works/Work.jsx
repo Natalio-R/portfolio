@@ -3,31 +3,36 @@ import { ArrowUpRight, MapPin, Briefcase } from "react-feather";
 
 const Work = (props) => {
   return (
-    <a href={props.link} target="_blank" className="work__container" rel="noreferrer">
-      <div className="work__date-link">
-        <div className="work__date-range">
+    <div className="timeline__item">
+      <div className="timeline__marker">
+        <span className="timeline__dot"></span>
+      </div>
+      <div className="timeline__content">
+        <div className="timeline__range">
           <span className="date-start">{props.dateStart}</span>
           <span className="separate"></span>
           <span className="date-end">{props.dateEnd}</span>
         </div>
-        <div className="work__external-link">
+        <a href={props.link} target="_blank" rel="noreferrer" className="timeline__title">
+          <span className="timeline__name">
+            {props.name}
+            {props.tag && <span className="work__tag">{props.tag}</span>}
+          </span>
           <ArrowUpRight size={12} />
+        </a>
+        <div className="timeline__meta">
+          <span className="timeline__company">
+            <Briefcase size={12} />
+            {props.company}
+          </span>
+          <span className="separate"></span>
+          <span className="timeline__place">
+            <MapPin size={12} />
+            {props.place}
+          </span>
         </div>
       </div>
-      <h2 className="work__name">{props.name}</h2>
-      <div className="work__info">
-        <h3 className="work__company">
-          <Briefcase size={12} />
-          <p className="company__name">{props.company}</p>
-        </h3>
-        <div className="separate"></div>
-        <div className="work__place">
-          <MapPin size={12} />
-          <p className="place__name">{props.place}</p>
-        </div>
-      </div>
-      <div className="bg-style"></div>
-    </a>
+    </div>
   );
 };
 
