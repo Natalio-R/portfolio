@@ -32,45 +32,45 @@ const NavBar = () => {
           scrollToTop();
         }}
       >
-        <Home size={18} color={isDarkMode ? "hsl(0 0% 98%)" : "hsl(0 0% 9)"} />
+        <Home size={18} color={isDarkMode ? "hsl(0 0% 98%)" : "hsl(0 0% 9%)"} />
       </a>
       <span className="separate"></span>
       <a
-        href="https://instagram.com/natalio_lp"
+        href="https://instagram.com/natalio_lp" target="_blank" rel="me noreferrer" aria-label="Instagram"
         className="navbar__link instagram"
       >
         <Instagram
           size={18}
-          color={isDarkMode ? "hsl(0 0% 98%)" : "hsl(0 0% 9)"}
+          color={isDarkMode ? "hsl(0 0% 98%)" : "hsl(0 0% 9%)"}
         />
       </a>
-      <a href="https://github.com/Natalio-R" className="navbar__link github">
+      <a href="https://github.com/Natalio-R" target="_blank" rel="me noreferrer" aria-label="GitHub" className="navbar__link github">
         <GitHub
           size={18}
-          color={isDarkMode ? "hsl(0 0% 98%)" : "hsl(0 0% 9)"}
+          color={isDarkMode ? "hsl(0 0% 98%)" : "hsl(0 0% 9%)"}
         />
       </a>
       <a
-        href="https://linkedin.com/in/nataliorabasco"
+        href="https://linkedin.com/in/nataliorabasco" target="_blank" rel="me noreferrer" aria-label="LinkedIn"
         className="navbar__link linkedin"
       >
         <Linkedin
           size={18}
-          color={isDarkMode ? "hsl(0 0% 98%)" : "hsl(0 0% 9)"}
+          color={isDarkMode ? "hsl(0 0% 98%)" : "hsl(0 0% 9%)"}
         />
       </a>
       <span className="separate"></span>
-      <div onClick={handleDarkModeToggle} className="navbar__link theme">
+      <button type="button" onClick={handleDarkModeToggle} className="navbar__link theme" aria-label="Cambiar tema">
         <div className="light">
-          <Sun size={18} color={isDarkMode ? "hsl(0 0% 98%)" : "hsl(0 0% 9)"} />
+          <Sun size={18} color={isDarkMode ? "hsl(0 0% 98%)" : "hsl(0 0% 9%)"} />
         </div>
         <div className="dark">
           <Moon
             size={18}
-            color={isDarkMode ? "hsl(0 0% 98%)" : "hsl(0 0% 9)"}
+            color={isDarkMode ? "hsl(0 0% 98%)" : "hsl(0 0% 9%)"}
           />
         </div>
-      </div>
+      </button>
     </header>
   );
 };

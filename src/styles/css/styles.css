@@ -58,6 +58,8 @@ header.navbar__header .navbar__link {
   cursor: pointer;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
+  border: 0;
+  font: inherit;
 }
 header.navbar__header .navbar__link:hover {
   color: hsl(0, 0%, 9%);
@@ -271,7 +273,7 @@ main.main__container .grid__content .main__image {
   height: 100px;
   outline: 5px solid hsl(200, 5%, 79%);
   border-radius: 9999px;
-  background-image: url("../../assets/profile.png");
+  background-image: url("../../assets/profile.webp");
   background-position: top;
   background-repeat: no-repeat;
   background-size: cover;
