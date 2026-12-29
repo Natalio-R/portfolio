@@ -15,20 +15,20 @@ const projects = [
     role: "Full-stack",
     link: "https://eco.nataliorabasco.com/",
   },
-  // {
-  //   name: "Humarea",
-  //   description: "La comunidad del mundo cachimbero.",
-  //   stack: ["React", "Vercel", "Cloudflare"],
-  //   role: "Full-stack",
-  //   link: "https://humarea.app/",
-  // },
-  // {
-  //   name: "Fractal Agency",
-  //   description: "Agencia de diseño web y marketing digital.",
-  //   stack: ["WordPress", "Frontend"],
-  //   role: "Full-stack",
-  //   link: "https://fractalagency.es",
-  // },
+  {
+    name: "Humarea",
+    description: "La comunidad del mundo cachimbero.",
+    stack: ["React", "Vercel", "Cloudflare"],
+    role: "Full-stack",
+    link: "https://humarea.app/",
+  },
+  {
+    name: "Fractal Agency",
+    description: "Agencia de diseño web y marketing digital.",
+    stack: ["WordPress", "Frontend"],
+    role: "Full-stack",
+    link: "https://fractalagency.es",
+  },
 ];
 
 const Projects = () => {
